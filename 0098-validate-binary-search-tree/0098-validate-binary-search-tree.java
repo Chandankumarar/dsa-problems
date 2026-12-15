@@ -15,14 +15,11 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        if(root==null)return true;
-        return isValid(root,Long.MIN_VALUE,Long.MAX_VALUE);
+        return valid(root,Long.MIN_VALUE,Long.MAX_VALUE);
     }
-    static boolean isValid(TreeNode root,long minv,long maxv){
-        if(root==null)return true;
-        if(root.val<=minv)return false;
-        if( root.val>=maxv)return false;
-        return isValid(root.left,minv,root.val) && isValid(root.right,root.val,maxv);
-
+    public static boolean valid(TreeNode node,long minv,long maxv){
+        if(node==null)return true;
+        if(node.val<=minv ||node.val>=maxv)return false;
+        return valid(node.left,minv,node.val) && valid(node.right,node.val,maxv);
     }
 }
